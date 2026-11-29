@@ -537,6 +537,49 @@ td.okw { font-weight: 700; color: var(--ink); }
   .phone { width: 100px; }
 }
 
+/* ---------- Google Meet ---------- */
+.rec3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.rec3 .r { border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.rec3 .ic { width: 38px; height: 38px; border-radius: 50%; background: var(--tint-pk); display: grid; place-items: center; margin-bottom: 4px; }
+.rec3 .r:nth-child(2) .ic { background: var(--tint-bl); }
+.rec3 .ic svg { width: 20px; height: 20px; fill: none; stroke: var(--pink); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.rec3 .r:nth-child(2) .ic svg { stroke: var(--blue); }
+.rec3 b { font-size: 14.5px; }
+.rec3 small { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.gm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+.gm-win { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg); box-shadow: var(--shadow); }
+.gm-bar { display: flex; align-items: center; gap: 5px; padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.gm-bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.gm-bar span { margin-left: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.gm-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+.gm-tabs { display: flex; gap: 14px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.gm-tabs span { padding: 4px 2px 6px; }
+.gm-tabs .on { color: var(--blue); font-weight: 700; border-bottom: 2px solid var(--blue); }
+.gm-list { display: flex; flex-direction: column; gap: 8px; }
+.gm-list label { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--tint-pk); border-radius: 6px; padding: 7px 10px; }
+.gm-list i { flex: none; width: 16px; height: 16px; border-radius: 3px; background: var(--blue); position: relative; }
+.gm-list i::after { content: ""; position: absolute; left: 5px; top: 1px; width: 4px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.gm-save { align-self: flex-end; font-size: 12px; font-weight: 700; color: #fff; background: var(--blue); border-radius: 6px; padding: 5px 16px; }
+.gm-steps { margin: 0; padding: 0; list-style: none; counter-reset: g; display: flex; flex-direction: column; gap: 10px; }
+.gm-steps li { counter-increment: g; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 10px; }
+.gm-steps li::before { content: counter(g); grid-row: span 2; width: 24px; height: 24px; border-radius: 50%; background: var(--pink); color: #fff; font: 700 12px/24px var(--en); text-align: center; margin-top: 2px; }
+.gm-steps b { font-size: 13.5px; line-height: 1.6; }
+.gm-steps small { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.tree { display: flex; flex-direction: column; gap: 6px; }
+.tree .tr { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: relative; }
+.tree .l1 { margin-left: 22px; } .tree .l2 { margin-left: 44px; } .tree .l3 { margin-left: 66px; } .tree .l4 { margin-left: 88px; }
+.tree .tr:not(:first-child)::before { content: ""; width: 12px; height: 12px; border-left: 2px solid var(--pink-soft); border-bottom: 2px solid var(--pink-soft); border-radius: 0 0 0 4px; margin-top: -10px; flex: none; }
+.tree .tn { font-size: 13px; font-weight: 700; color: var(--ink); background: var(--surface); border-radius: 6px; padding: 4px 10px; }
+.tree .tn.hl { background: var(--pink); color: #fff; }
+.tree small { font-size: 12px; color: var(--muted); }
+.tree .f { font-size: 12.5px; font-weight: 700; border-radius: 6px; padding: 4px 10px; }
+.tree .f.v { background: var(--tint-pk); color: var(--pink); }
+.tree .f.d { background: var(--tint-bl); color: var(--blue); }
+@media (max-width: 720px) {
+  .rec3, .gm { grid-template-columns: minmax(0, 1fr); }
+  .tree .l1 { margin-left: 12px; } .tree .l2 { margin-left: 24px; } .tree .l3 { margin-left: 36px; } .tree .l4 { margin-left: 48px; }
+}
+
 .note { font-size: 13px; color: var(--muted); background: var(--surface); border-radius: 10px; padding: 12px 16px; line-height: 1.8; }
 .note b { color: var(--ink); }
 
@@ -676,10 +719,11 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
         <ol>
           <li><a href="#ch7"><span class="n">07</span><span>受講生さんの1年の流れ</span></a></li>
           <li><a href="#ch9"><span class="n">08</span><span>週1回の個別ミーティング</span></a></li>
-          <li><a href="#ch10"><span class="n">09</span><span>5つのシートの使い方</span></a></li>
-          <li><a href="#ch11"><span class="n">10</span><span>チャットと添削</span></a></li>
-          <li><a href="#ch12"><span class="n">11</span><span>グルコン</span></a></li>
-          <li><a href="#ch13"><span class="n">12</span><span>気づいて声をかける</span></a></li>
+          <li><a href="#meet"><span class="n">09</span><span>Google Meetの使い方</span></a></li>
+          <li><a href="#ch10"><span class="n">10</span><span>5つのシートの使い方</span></a></li>
+          <li><a href="#ch11"><span class="n">11</span><span>チャットと添削</span></a></li>
+          <li><a href="#ch12"><span class="n">12</span><span>グルコン</span></a></li>
+          <li><a href="#ch13"><span class="n">13</span><span>気づいて声をかける</span></a></li>
         </ol>
       </div>
       <div class="part">
@@ -696,17 +740,17 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
       <div class="part">
         <span class="pl">PART 5</span><span class="pn">チーム編</span>
         <ol>
-          <li><a href="#ch14"><span class="n">13</span><span>講師定例とルールの決め直し</span></a></li>
-          <li><a href="#ch15"><span class="n">14</span><span>新しい講師の最初の1週間</span></a></li>
-          <li><a href="#leave"><span class="n">15</span><span>講師を辞めるとき</span></a></li>
+          <li><a href="#ch14"><span class="n">14</span><span>講師定例とルールの決め直し</span></a></li>
+          <li><a href="#ch15"><span class="n">15</span><span>新しい講師の最初の1週間</span></a></li>
+          <li><a href="#leave"><span class="n">16</span><span>講師を辞めるとき</span></a></li>
         </ol>
       </div>
       <div class="part">
         <span class="pl">PART 6</span><span class="pn">報酬編</span>
         <ol>
-          <li><a href="#ch16"><span class="n">16</span><span>報酬の項目と金額</span></a></li>
-          <li><a href="#ch17"><span class="n">17</span><span>成果ボーナス</span></a></li>
-          <li><a href="#ch18"><span class="n">18</span><span>請求書の出し方</span></a></li>
+          <li><a href="#ch16"><span class="n">17</span><span>報酬の項目と金額</span></a></li>
+          <li><a href="#ch17"><span class="n">18</span><span>成果ボーナス</span></a></li>
+          <li><a href="#ch18"><span class="n">19</span><span>請求書の出し方</span></a></li>
         </ol>
       </div>
       <div class="part">
@@ -734,7 +778,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
         <div class="side-panel">
           <span class="script" aria-hidden="true">Manual</span>
           <div class="hashtags"><span>#3つの約束</span><span>#基本ルール</span><span>#実務の流れ</span><span>#チーム</span><span>#報酬</span></div>
-          <div class="meta"><span>全6部・18章＋5週</span><span>2026年11月版</span></div>
+          <div class="meta"><span>全6部・19章＋5週</span><span>2026年11月版</span></div>
         </div>
       </section>
 
@@ -774,7 +818,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
           <div class="trait"><h4>受講生さんを一番に考える</h4><p>自分の都合ではなく、受講生さんのためになるかどうかで行動を決める。</p></div>
           <div class="trait"><h4>決まりごとをきちんと守る</h4><p>講師定例への参加や返信の期限など、受講生さんのための決まりを自分から守る。</p></div>
           <div class="trait"><h4>結果を出させてあげたいと思う</h4><p>「教えたら終わり」ではなく、受講生さんが結果を出すところまで意識して関わる。</p></div>
-          <div class="trait"><h4>悩みに気づいて声をかける</h4><p>「この人、今悩んでいるな」と気づいたら、自分から声をかけられる（第12章）。</p></div>
+          <div class="trait"><h4>悩みに気づいて声をかける</h4><p>「この人、今悩んでいるな」と気づいたら、自分から声をかけられる（第13章）。</p></div>
         </div>
       </section>
 
@@ -933,10 +977,10 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
             <div class="les"><div class="hd"><span>レッスン</span><b>40<small style="font-size:11px">分</small></b></div>
               <ol><li>① 先週のタスク確認</li><li class="hl">② 今の進捗を聞く</li><li>③ 課題のフィードバック</li><li>④ 次のタスクを書く</li></ol></div>
             <div class="rec"><div class="hd"><span>作業</span><b>15〜20<small style="font-size:11px">分</small></b></div>
-              <p><b>録画をすぐ格納</b>。そのほかの作業もここで</p></div>
+              <p><b>録画を格納ツールにすぐ格納</b>（第9章）。そのほかの作業もここで</p></div>
           </div>
           <div class="ruler"><span>0分</span><span><span>40分</span><span>60分</span></span></div>
-          <p class="fig-n">録画が格納されていないレッスンは報酬の対象外です（第16章 第2条）。終わったらすぐ格納します。</p>
+          <p class="fig-n">録画が格納されていないレッスンは報酬の対象外です（第17章 第2条）。終わったらすぐ格納します。</p>
         </figure>
         <div class="steps">
           <div class="step"><span class="sn en">1</span><h4>先週のタスクの確認</h4><p>タスク管理シートを一緒に見て、できたものにチェックを入れる。</p></div>
@@ -948,21 +992,107 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
           <div class="art"><span class="an">第1条</span><div class="ab"><p>当日の朝にリマインドを送る（第4章 第6条）。<span class="tag must">必須</span></p></div></div>
           <div class="art"><span class="an">第2条</span><div class="ab"><p>上の4つの順番で進める。2の「本人の口から話してもらう時間」は省かない。<span class="tag must">必須</span></p></div></div>
           <div class="art"><span class="an">第3条</span><div class="ab"><p>次のタスクは講師がタスク管理シートに書く。受講生さんが「次に何をすればいいか」をすぐ分かる書き方にする。<span class="tag must">必須</span></p></div></div>
-          <div class="art"><span class="an">第4条</span><div class="ab"><p>ミーティングの中で、グルコンへの参加を勧める（第11章）。<span class="tag must">必須</span></p></div></div>
-          <div class="art"><span class="an">第5条</span><div class="ab"><p>レッスンは<b>1時間枠</b>で考える。40分のレッスンが終わったら、残りの15〜20分で録画の格納などの作業をする。<b>録画はレッスンが終わり次第すぐに格納する</b>（第16章 第2条）。<span class="tag must">必須</span></p></div></div>
+          <div class="art"><span class="an">第4条</span><div class="ab"><p>ミーティングの中で、グルコンへの参加を勧める（第12章）。<span class="tag must">必須</span></p></div></div>
+          <div class="art"><span class="an">第5条</span><div class="ab"><p>レッスンは<b>1時間枠</b>で考える。40分のレッスンが終わったら、残りの15〜20分で録画の格納などの作業をする。<b>録画はレッスンが終わり次第すぐに格納する</b>（第17章 第2条）。<span class="tag must">必須</span></p></div></div>
           <div class="art"><span class="an">第6条</span><div class="ab"><p>次回の日程は、ミーティングの中でお互いの都合を聞いて決める。<span class="tag tbd">検討中：受講生さんがカレンダーから予約する形に変える予定</span></p></div></div>
         </div>
       </section>
 
+      <section class="ch" id="meet">
+        <div class="ch-head"><span class="no">CHAPTER 09</span><h3>Google Meetの使い方（録画・文字起こし・メモ）</h3><p class="sum">レッスンは、会社が配ったGoogleアカウントでGoogle Meetを使って行います。録画・文字起こし・Geminiのメモの3つを、予定を作る段階で「自動でオン」にしておくのが基本です。</p></div>
+
+        <figure class="fig" style="margin:0">
+          <figcaption class="fig-t">図：3つの記録で、レッスンを残す</figcaption>
+          <div class="rec3">
+            <div class="r"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></span><b>録画</b><small>レッスンの動画。報酬の確認と、引き継ぎに使う</small></div>
+            <div class="r"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M8 11h8M8 15h8M8 7h5"/></svg></span><b>文字起こし</b><small>話した内容の全文。Googleドキュメントで残る</small></div>
+            <div class="r"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.2 6.3L20 10l-5.8 1.7L12 18l-2.2-6.3L4 10l5.8-1.7z"/></svg></span><b>Geminiのメモ</b><small>要点と次のステップをまとめた議事メモ</small></div>
+          </div>
+          <p class="fig-n"><b>録画に失敗しても、文字起こしとメモが別に残ります。</b>「レッスンをした」「何を話したか」の記録になるので、必ず3つともオンにします。</p>
+        </figure>
+
+        <figure class="fig" style="margin:0">
+          <figcaption class="fig-t">図：1回のレッスンの流れ</figcaption>
+          <div class="flow">
+            <div class="st"><span class="who">① 予定を作る</span><span class="what">Googleカレンダーで予定を作り、「会議の記録」を3つともオン。受講生さんを招待する</span></div>
+            <div class="st"><span class="who">② パソコンで入る</span><span class="what">開始時間より前に、講師がパソコンから参加する</span></div>
+            <div class="st hl"><span class="who">③ 自動で記録開始</span><span class="what">画面に「録画中」の表示が出ているかを確かめる</span></div>
+            <div class="st"><span class="who">④ すぐ格納</span><span class="what">終わったら、録画を会社の格納ツールに格納する</span></div>
+          </div>
+        </figure>
+
+        <figure class="fig" style="margin:0">
+          <figcaption class="fig-t">図：予定を作るときの設定（画面はイメージ）</figcaption>
+          <div class="gm">
+            <div class="gm-win">
+              <div class="gm-bar"><i></i><i></i><i></i><span>ビデオ通話のオプション</span></div>
+              <div class="gm-body">
+                <div class="gm-tabs"><span>ホスト管理</span><span class="on">会議の記録</span></div>
+                <div class="gm-list">
+                  <label><i></i>会議を録画</label>
+                  <label><i></i>会議を文字起こし</label>
+                  <label><i></i>Gemini でメモを生成する</label>
+                </div>
+                <div class="gm-save">保存</div>
+              </div>
+            </div>
+            <ol class="gm-steps">
+              <li><b>Googleカレンダーで予定を作る</b><small>「Google Meet のビデオ会議を追加」を押す</small></li>
+              <li><b>歯車（ビデオ通話のオプション）を開く</b><small>予定の編集画面、Meetのリンクの横にある</small></li>
+              <li><b>「会議の記録」で3つにチェック</b><small>会議を録画／会議を文字起こし／Gemini でメモを生成する</small></li>
+              <li><b>保存して、受講生さんを招待する</b><small>受講生さんのメールアドレスを「ゲスト」に入れる</small></li>
+            </ol>
+          </div>
+          <p class="fig-n">これで、講師が会議に入ると録画・文字起こし・メモが自動で始まります。Googleの画面は更新で変わることがあります。見つからないときは講師責任者に相談してください。</p>
+        </figure>
+
+        <figure class="fig" style="margin:0">
+          <figcaption class="fig-t">図：記録はどこに保存される？</figcaption>
+          <div class="tree">
+            <div class="tr"><span class="tn">Googleドライブ</span></div>
+            <div class="tr l1"><span class="tn">マイドライブ</span></div>
+            <div class="tr l2"><span class="tn hl">Google Meet</span><small>（以前は「Meet Recordings」）</small></div>
+            <div class="tr l3"><span class="tn">レッスンごとのフォルダ</span></div>
+            <div class="tr l4 files"><span class="f v">録画（動画）</span><span class="f d">文字起こし（ドキュメント）</span><span class="f d">Geminiのメモ（ドキュメント）</span></div>
+          </div>
+          <p class="fig-n">終わってしばらくすると、録画とメモのリンクがメールでも届きます。長いレッスンほど、録画ができあがるまで時間がかかります。録画は、ここから<b>会社の格納ツール</b>に格納します。</p>
+        </figure>
+
+        <div class="tbl">
+          <table>
+            <thead><tr><th>うまくいかないとき</th><th>やること</th></tr></thead>
+            <tbody>
+              <tr><td class="okw">録画が始まっていない</td><td>講師（主催者）が入るまで自動録画は始まりません。入っても始まらないときは、画面の「会議の記録」から手で録画を始める</td></tr>
+              <tr><td class="okw">スマホから入った</td><td>iPhoneのアプリからは録画できません。レッスンは必ずパソコンから入る</td></tr>
+              <tr><td class="okw">録画が見つからない</td><td>メールと、ドライブの「Google Meet」フォルダを確認する。録画はできあがるまで時間がかかることがある</td></tr>
+              <tr><td class="okw">録画ができていなかった</td><td>すぐ講師責任者に報告し、文字起こしとGeminiのメモを一緒に出す（下の第6条）</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="arts">
+          <div class="art"><span class="an">第1条</span><div class="ab"><p>レッスンは、会社が配ったGoogleアカウントで行う。講師がGoogleカレンダーで予定を作り、受講生さんを招待する。<span class="tag must">必須</span></p></div></div>
+          <div class="art"><span class="an">第2条</span><div class="ab"><p>予定を作るときに、「会議の記録」で<b>録画・文字起こし・Geminiのメモの3つをオン</b>にする。<span class="tag must">必須</span><span class="tag tbd">要確認：会社のアカウントで文字起こしとメモが使えるか</span></p></div></div>
+          <div class="art"><span class="an">第3条</span><div class="ab"><p>レッスンにはパソコンから、開始時間より前に入る。<span class="tag must">必須</span></p></div></div>
+          <div class="art"><span class="an">第4条</span><div class="ab"><p>始まったら、画面で録画が始まっているかを確かめる。始まっていなければ、その場で手で録画を始める。<span class="tag must">必須</span></p></div></div>
+          <div class="art"><span class="an">第5条</span><div class="ab"><p>終わったら、録画を<b>会社の格納ツール</b>にすぐ格納する（第8章 第5条・第17章 第2条）。<span class="tag must">必須</span><span class="tag tbd">要確認：格納ツールの名前・開き方・格納のしかた</span></p></div></div>
+          <div class="art"><span class="an">第6条</span><div class="ab"><p>録画ができていなかったときは、すぐ講師責任者に報告し、文字起こしとGeminiのメモを一緒に出す。報酬の対象にするかは、講師責任者が記録を見て判断する。<span class="tag must">必須</span><span class="tag tbd">検討中</span></p></div></div>
+          <div class="art"><span class="an">第7条</span><div class="ab"><p>文字起こしとメモを受講生さんに共有する決まりは、今はない。共有したいときは、講師責任者に相談する。<span class="tag rec">推奨</span></p></div></div>
+          <div class="art"><span class="an">第8条</span><div class="ab"><p>レッスンを録画していることは、初回ミーティングで受講生さんに伝える（理由：今後の受講生さんへの対応の品質を上げるため）。<span class="tag must">必須</span></p></div></div>
+          <div class="art"><span class="an">第9条</span><div class="ab"><p>録画・文字起こし・メモは、受講生さんの大切な記録。会社の外に持ち出さない（第16章 第9条）。<span class="tag must">必須</span></p></div></div>
+        </div>
+      </section>
+
+
       <section class="ch" id="ch10">
-        <div class="ch-head"><span class="no">CHAPTER 09</span><h3>5つのシートの使い方</h3><p class="sum">5つのシートは1つのスプレッドシートにまとまっています。初回ミーティングで渡し、必要な時期に使います。</p></div>
+        <div class="ch-head"><span class="no">CHAPTER 10</span><h3>5つのシートの使い方</h3><p class="sum">5つのシートは1つのスプレッドシートにまとまっています。初回ミーティングで渡し、必要な時期に使います。</p></div>
         <a class="linkbtn" href="https://docs.google.com/spreadsheets/d/1v3UuDoPz9cs9PH8-6B2lBf3NmQiFokUuq3dOhCmqOQA/edit?usp=sharing" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">✓</span><span class="tx"><span class="t">進捗管理シートを開く</span><span class="d">受講生さんの進み具合を管理するシートです</span></span><span class="go">開く ↗</span></a>
         <div class="sheets">
           <div class="sheet main"><h4><i></i>タスク管理シート</h4><dl><dt>目的</dt><dd>受講生さんが、次に何をすればいいかをすぐ分かるようにする</dd><dt>書く人</dt><dd><b>講師が必ず書く</b></dd><dt>使う時期</dt><dd>毎週の個別ミーティング。次回、できたものにチェックを入れる</dd></dl></div>
           <div class="sheet"><h4><i></i>目標設定シート</h4><dl><dt>目的</dt><dd>講師と同じ方向を向く。受講生さんが求めていることを汲み取る</dd><dt>書く人</dt><dd>受講生さん</dd><dt>使う時期</dt><dd>初回ミーティングの課題。中間の見直しと卒業で振り返る</dd></dl></div>
           <div class="sheet"><h4><i></i>コンセプトワーク設計シート</h4><dl><dt>目的</dt><dd>アカウントの軸を決めて、全体像をつくる</dd><dt>書く人</dt><dd>受講生さん</dd><dt>使う時期</dt><dd>3週目：リサーチ欄（競合5アカウント）／4週目：自分の棚卸し〜ペルソナの悩みの深掘り／5週目：コンセプト〜アカウント構築</dd></dl></div>
           <div class="sheet"><h4><i></i>振り返りシート</h4><dl><dt>目的</dt><dd>目標に対して、今どこにいるかを確認する</dd><dt>書く人</dt><dd>受講生さん</dd><dt>使う時期</dt><dd>毎月</dd></dl></div>
-          <div class="sheet"><h4><i></i>台本添削シート</h4><dl><dt>目的</dt><dd>投稿の台本を添削する</dd><dt>書く人</dt><dd>受講生さんが台本を書き、<b>講師が添削する</b></dd><dt>使い方</dt><dd>講師に添削してほしい台本は、このシートに書いてもらう。講師はこのシートを見て添削する（第10章）</dd></dl></div>
+          <div class="sheet"><h4><i></i>台本添削シート</h4><dl><dt>目的</dt><dd>投稿の台本を添削する</dd><dt>書く人</dt><dd>受講生さんが台本を書き、<b>講師が添削する</b></dd><dt>使い方</dt><dd>講師に添削してほしい台本は、このシートに書いてもらう。講師はこのシートを見て添削する（第11章）</dd></dl></div>
         </div>
         <figure class="fig cal" style="margin:0">
           <figcaption class="fig-t">図：どのシートを、いつ使う？</figcaption>
@@ -983,7 +1113,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
       </section>
 
       <section class="ch" id="ch11">
-        <div class="ch-head"><span class="no">CHAPTER 10</span><h3>チャットと添削</h3><p class="sum">添削はLINEで届きます。台本は台本添削シートに書いてもらいます（第9章）。どちらも24時間以内に、次の型で返します。</p></div>
+        <div class="ch-head"><span class="no">CHAPTER 11</span><h3>チャットと添削</h3><p class="sum">添削はLINEで届きます。台本は台本添削シートに書いてもらいます（第10章）。どちらも24時間以内に、次の型で返します。</p></div>
         <div class="recipe">
           <ol>
             <li><span class="rn en">1</span><div><h4>出したことへの一言</h4><p>「提出ありがとうございます！忙しい中でよく作りましたね」</p></div></li>
@@ -1001,7 +1131,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
       </section>
 
       <section class="ch" id="ch12">
-        <div class="ch-head"><span class="no">CHAPTER 11</span><h3>グルコン</h3><p class="sum">月4回のグループコンサルです。進行は講師責任者が行います。講師の役割は、担当の受講生さんにできるだけ参加してもらうことです。</p></div>
+        <div class="ch-head"><span class="no">CHAPTER 12</span><h3>グルコン</h3><p class="sum">月4回のグループコンサルです。進行は講師責任者が行います。講師の役割は、担当の受講生さんにできるだけ参加してもらうことです。</p></div>
         <div class="gc">
           <div><span class="c en">2<small>回 / 月</small></span><h4>作業会</h4><p>みんなで集まって作業する。一人だと手が止まる人に勧める。</p></div>
           <div><span class="c en">1<small>回 / 月</small></span><h4>スレッズのシェア会</h4><p>スレッズの投稿をシェアし合う。</p></div>
@@ -1015,7 +1145,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
       </section>
 
       <section class="ch" id="ch13">
-        <div class="ch-head"><span class="no">CHAPTER 12</span><h3>気づいて声をかける</h3><p class="sum">「悩んでいるな」と気づいて声をかけることを、全員が同じようにできるように、見るべきサインとかける言葉を決めておきます。</p></div>
+        <div class="ch-head"><span class="no">CHAPTER 13</span><h3>気づいて声をかける</h3><p class="sum">「悩んでいるな」と気づいて声をかけることを、全員が同じようにできるように、見るべきサインとかける言葉を決めておきます。</p></div>
         <div class="signs">
           <div class="sign"><h4>返信が遅くなった・既読がつかない</h4><p>「最近どうですか？忙しい時期なら、今週はこれだけやれば大丈夫です」</p></div>
           <div class="sign"><h4>タスクが2週続けて終わっていない</h4><p>「今、何か止まっていることはありますか？一緒に分けて考えましょう」</p></div>
@@ -1094,7 +1224,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
             <tbody>
               <tr><td>1</td><td>はじめに・理念・3つの約束</td><td>3つの約束を、講師自身の言葉で伝える</td></tr>
               <tr><td>2</td><td>講師の自己紹介・受講生さんの自己紹介</td><td>講師から先に話す。受講生さんの「なぜ始めたか」を本人の口から聞く</td></tr>
-              <tr><td>3</td><td>サポートの説明</td><td>チャット・添削・グルコン・個別ミーティングの使い方と、1年の流れ</td></tr>
+              <tr><td>3</td><td>サポートの説明</td><td>チャット・添削・グルコン・個別ミーティングの使い方と、1年の流れ。<b>レッスンを録画していること</b>と、その理由（今後の対応の品質を上げるため）</td></tr>
               <tr><td>4</td><td>ワークと課題</td><td>目標設定シートと自己紹介動画（CapCut・20秒〜1分、完成したらLINEで送る）の目的と期限</td></tr>
               <tr><td>5</td><td>最後に</td><td>「何かあったらいつでも連絡してね」と伝え、次にやることを確認する</td></tr>
             </tbody>
@@ -1347,7 +1477,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
       <div class="part-head"><span class="pl">PART 5</span><h2>チーム編</h2><p>講師同士で品質をそろえ、マニュアルを育てていくための決まりです。</p></div>
 
       <section class="ch" id="ch14">
-        <div class="ch-head"><span class="no">CHAPTER 13</span><h3>講師定例とルールの決め直し</h3><p class="sum">このマニュアルの基準は、講師責任者のやり方です。もっとよい方法が見つかったら、講師定例で話し合って決め直します。</p></div>
+        <div class="ch-head"><span class="no">CHAPTER 14</span><h3>講師定例とルールの決め直し</h3><p class="sum">このマニュアルの基準は、講師責任者のやり方です。もっとよい方法が見つかったら、講師定例で話し合って決め直します。</p></div>
         <div class="bracket">
           <div class="box"><span class="lb">EVERY WEEK</span><h4>講師定例で話すこと</h4><ul><li>キャンセル率（クーリングオフのキャンセル率。欠席の割合ではない）</li><li>担当の受講生さんの状況</li><li>対応に迷った場面と、その対応</li><li>3つの約束に沿ったよい対応の共有</li></ul></div>
           <div class="box"><span class="lb">UPDATE</span><h4>ルールを変えるとき</h4><ul><li>講師が変えたほうがよいと思ったら、講師定例で提案する</li><li>講師同士で話し合い、講師責任者が決める</li><li>決まったことは、このマニュアルに書き足す</li><li>マニュアルが変わるまでは、今のルールで動く</li></ul></div>
@@ -1359,7 +1489,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
       </section>
 
       <section class="ch" id="ch15">
-        <div class="ch-head"><span class="no">CHAPTER 14</span><h3>新しい講師の最初の1週間</h3><p class="sum">マニュアルを読み、初回ミーティングを1回見学し、流れを説明できるようになったら担当を持てます。</p></div>
+        <div class="ch-head"><span class="no">CHAPTER 15</span><h3>新しい講師の最初の1週間</h3><p class="sum">マニュアルを読み、初回ミーティングを1回見学し、流れを説明できるようになったら担当を持てます。</p></div>
         <div class="days">
           <div class="day"><span class="dn">STEP 1</span><h4>マニュアルを熟読する</h4><p>第1章から付録まで全部。特に第3章・第4章・第7章と「最初の5週間」。</p></div>
           <div class="day"><span class="dn">STEP 2</span><h4>初回ミーティングを見学する</h4><p>講師責任者の初回ミーティングを1回見学する。</p></div>
@@ -1381,7 +1511,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
       </section>
 
       <section class="ch" id="leave">
-        <div class="ch-head"><span class="no">CHAPTER 15</span><h3>講師を辞めるとき</h3><p class="sum">途中で辞めるときも、最後まで責任を持って引き継ぎます。受講生さんが不安なく、新しい講師と向き合えるようにするためです。</p></div>
+        <div class="ch-head"><span class="no">CHAPTER 16</span><h3>講師を辞めるとき</h3><p class="sum">途中で辞めるときも、最後まで責任を持って引き継ぎます。受講生さんが不安なく、新しい講師と向き合えるようにするためです。</p></div>
         <div class="months">
           <div class="mo key"><span class="when">1ヶ月前まで<small>辞める講師</small></span><span class="what">講師責任者の個人LINEに、辞めることを伝える。<span class="nt">最終日は、できる限り月末にする。</span></span></div>
           <div class="mo"><span class="when">1〜2週間前まで<small>講師責任者</small></span><span class="what">新しい講師を決める。</span></div>
@@ -1403,7 +1533,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
           <div class="art"><span class="an">第5条</span><div class="ab"><p>引き継ぎシートは、最終日の<b>1週間前まで</b>に出す。5つのシートと、受講生さんごとの状況メモは必ず引き継ぐ。<span class="tag must">必須</span></p></div></div>
           <div class="art"><span class="an">第6条</span><div class="ab"><p>新しい講師は、間に合えば最終日までのレッスンに立ち会う。難しければ録画を見て、受講生さんの様子をつかんでおく。<span class="tag must">必須</span></p></div></div>
           <div class="art"><span class="an">第7条</span><div class="ab"><p>新しい講師との顔合わせ（最初のレッスン）は、新しい講師だけで行う。<span class="tag must">必須</span></p></div></div>
-          <div class="art"><span class="an">第8条</span><div class="ab"><p>報酬は次のとおり（第16章・第17章）。<span class="tag must">必須</span></p><ul><li>最終月のLINE返信報酬は満額</li><li><b>引き継ぎ費用</b>：引き継いだ新しい講師にも、担当費用として<b>受講生さん1人につき5,000円</b>が発生する。引き継いだ翌月に支払う</li><li>辞めたあとに受講生さんが成果を出した場合、成果ボーナスは新しい講師に支払う</li></ul></div></div>
+          <div class="art"><span class="an">第8条</span><div class="ab"><p>報酬は次のとおり（第17章・第18章）。<span class="tag must">必須</span></p><ul><li>最終月のLINE返信報酬は満額</li><li><b>引き継ぎ費用</b>：引き継いだ新しい講師にも、担当費用として<b>受講生さん1人につき5,000円</b>が発生する。引き継いだ翌月に支払う</li><li>辞めたあとに受講生さんが成果を出した場合、成果ボーナスは新しい講師に支払う</li></ul></div></div>
           <div class="art"><span class="an">第9条</span><div class="ab"><p>辞めたあとは、次のことを守る。<span class="tag must">必須</span></p><ul><li>受講生さんに個人的に連絡しない（勧誘や引き抜きを含む）</li><li>シート、録画、LINEのやり取りを持ち出さない</li><li>最終日に、受講生さんのデータへのアクセス権を返す</li></ul></div></div>
           <div class="art"><span class="an">第10条</span><div class="ab"><p>体調不良などで1ヶ月前に伝えられない場合は、講師責任者が受講生さんへの連絡と引き継ぎを代わりに行う。辞める講師は、できる範囲で引き継ぎシートだけは出す。<span class="tag must">必須</span></p></div></div>
         </div>
@@ -1413,7 +1543,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
       <div class="part-head"><span class="pl">PART 6</span><h2>報酬編</h2><p>実施した分をきちんとお支払いするための決まりです。全講師で同じルールを使います。</p></div>
 
       <section class="ch" id="ch16">
-        <div class="ch-head"><span class="no">CHAPTER 16</span><h3>報酬の項目と金額</h3><p class="sum">報酬は、この章と第17章にある項目だけです。ここにない項目は、請求する前に講師責任者へ相談してください。</p></div>
+        <div class="ch-head"><span class="no">CHAPTER 17</span><h3>報酬の項目と金額</h3><p class="sum">報酬は、この章と第18章にある項目だけです。ここにない項目は、請求する前に講師責任者へ相談してください。</p></div>
         <div class="nums">
           <div class="numc"><span class="lb">レッスン 1コマ40分</span><span class="v"><span class="en">750–2,000</span><small>円</small></span><span class="d">ランクで決まる</span></div>
           <div class="numc"><span class="lb">担当費用</span><span class="v"><span class="en">5,000</span><small>円</small></span><span class="d">受講生さん1人につき1回限り。引き継いだ講師にも発生</span></div>
@@ -1428,7 +1558,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
               <tr><td class="okw">LINE返信</td><td>5,000円</td><td>講師1人につき毎月</td></tr>
               <tr><td class="okw">正月ボーナス</td><td>レッスン単価の2倍</td><td>1月1日〜3日に実施したレッスン</td></tr>
               <tr><td class="okw">作業会・シェア会・セミナー</td><td>担当者に個別に案内</td><td>担当者1人、1回ごと</td></tr>
-              <tr><td class="okw">成果ボーナス</td><td>2,000〜5,000円</td><td>達成ごと（第17章）</td></tr>
+              <tr><td class="okw">成果ボーナス</td><td>2,000〜5,000円</td><td>達成ごと（第18章）</td></tr>
             </tbody>
           </table>
         </div>
@@ -1457,17 +1587,17 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
         </div>
         <div class="arts">
           <div class="art"><span class="an">第1条</span><div class="ab"><p>レッスンは<b>1コマ40分</b>。予定は1時間枠で組み、残りの15〜20分は録画の格納などの作業に使う（第8章 第5条）。できる限り40分で1コマを終わらせるように努める。40分を超えても1コマとして請求する。延長分の追加請求はできない。<span class="tag must">必須</span></p></div></div>
-          <div class="art"><span class="an">第2条</span><div class="ab"><p>レッスンは必ず録画し、<b>終わり次第すぐに格納する</b>。<b>録画が格納されていることを確認できたレッスン1件ごとに</b>、1コマ分の報酬を支払う。録画が確認できないレッスンは支払いの対象外。<span class="tag must">必須</span><span class="tag tbd">要確認：録画の格納先と確認のしかた</span></p></div></div>
+          <div class="art"><span class="an">第2条</span><div class="ab"><p>レッスンは必ず録画し、<b>終わり次第すぐに格納する</b>。<b>録画が格納されていることを確認できたレッスン1件ごとに</b>、1コマ分の報酬を支払う。録画が確認できないレッスンは支払いの対象外。<span class="tag must">必須</span><span class="tag tbd">要確認：格納ツールでの確認のしかた</span></p><p class="nt">格納先は会社の格納ツールです（第9章）。録画ができていなかったときに、文字起こしやGeminiのメモで対象にするかは検討中です（第9章 第6条）。</p></div></div>
           <div class="art"><span class="an">第3条</span><div class="ab"><p>レッスンは週1回が基準。2週に1回にするのは、受講生さんが希望し、講師責任者が承認した場合だけ。理由をシートに残す。<span class="tag tbd">要確認</span></p></div></div>
           <div class="art"><span class="an">第4条</span><div class="ab"><p>支払いの対象は、実施したレッスンだけ。実施しなかった回と、受講生さんの都合でキャンセルになった回は対象外（第4章 第7条）。<span class="tag must">必須</span></p><p>だからこそ、キャンセルにならない工夫を<b>講師自身が考えて実行する</b>。当日朝のリマインド（第4章 第6条）に加えて、受講生さんに合った声かけを続ける。<span class="tag must">必須</span></p><p class="nt">工夫の例：日程を決めるときに受講生さんの予定を一緒に確認する／都合が悪くなったら早めに連絡してもらうよう伝えておく／レッスンで何をするかを前もって伝え、参加したくなる理由をつくる。</p></div></div>
           <div class="art"><span class="an">第5条</span><div class="ab"><p>講師定例は報酬の対象外。<span class="tag must">必須</span></p></div></div>
-          <div class="art"><span class="an">第6条</span><div class="ab"><p>担当費用は、受講生さん1人につき1回だけ請求する。<span class="tag must">必須</span><span class="tag tbd">要確認：支払う時期、クーリングオフ・途中解約の場合の扱い</span></p><p class="nt">講師が辞めて担当が代わった場合は、引き継いだ新しい講師にも担当費用（引き継ぎ費用）として受講生さん1人につき5,000円を、引き継いだ翌月に支払う（第15章 第8条）。</p></div></div>
+          <div class="art"><span class="an">第6条</span><div class="ab"><p>担当費用は、受講生さん1人につき1回だけ請求する。<span class="tag must">必須</span><span class="tag tbd">要確認：支払う時期、クーリングオフ・途中解約の場合の扱い</span></p><p class="nt">講師が辞めて担当が代わった場合は、引き継いだ新しい講師にも担当費用（引き継ぎ費用）として受講生さん1人につき5,000円を、引き継いだ翌月に支払う（第16章 第8条）。</p></div></div>
           <div class="art"><span class="an">第7条</span><div class="ab"><p>ランクは3ヶ月に1回査定する。上の目安に加えて、返信（6時間以内）、講師定例への参加、タスク管理シートの記入を確認する。<span class="tag tbd">要確認：確認項目</span></p></div></div>
         </div>
       </section>
 
       <section class="ch" id="ch17">
-        <div class="ch-head"><span class="no">CHAPTER 17</span><h3>成果ボーナス</h3><p class="sum">受講生さんの成果を、講師の報酬にも反映します。講師責任者が証拠を確認してから支払います。</p></div>
+        <div class="ch-head"><span class="no">CHAPTER 18</span><h3>成果ボーナス</h3><p class="sum">受講生さんの成果を、講師の報酬にも反映します。講師責任者が証拠を確認してから支払います。</p></div>
         <figure class="fig" style="margin:0">
           <figcaption class="fig-t">図：受講生さんの成果と、講師へのボーナス</figcaption>
           <div class="road">
@@ -1504,12 +1634,12 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
           <div class="art"><span class="an">第3条</span><div class="ab"><p>売上のボーナスは段階制。受講開始後のSNS経由の売上が<b>1万円・5万円・10万円・20万円</b>の各段階に初めて届いたときに、<b>それぞれ5,000円</b>を支払う。同じ段階で毎月支払うことはしない。<span class="tag must">必須</span><span class="tag tbd">現段階の内容。今後見直すことがあります</span></p><p class="nt">例：受講生さんの売上が1万円に届いたら5,000円、その後5万円に届いたらさらに5,000円。翌月も1万円を超えても、1万円の段階のボーナスはもう支払わない。</p></div></div>
           <div class="art"><span class="an">第4条</span><div class="ab"><p>フォロワー数や入金の画面を、受講生さんの了解を得て提出する。<span class="tag must">必須</span></p></div></div>
           <div class="art"><span class="an">第5条</span><div class="ab"><p>ボーナスのために受講生さんに無理をさせない。成果や金額を約束しない（第5章）。<span class="tag must">必須</span></p></div></div>
-          <div class="art"><span class="an">第6条</span><div class="ab"><p>講師が辞めたあとに受講生さんが成果を出した場合は、新しい講師に支払う（第15章）。<span class="tag must">必須</span></p></div></div>
+          <div class="art"><span class="an">第6条</span><div class="ab"><p>講師が辞めたあとに受講生さんが成果を出した場合は、新しい講師に支払う（第16章）。<span class="tag must">必須</span></p></div></div>
         </div>
       </section>
 
       <section class="ch" id="ch18">
-        <div class="ch-head"><span class="no">CHAPTER 18</span><h3>請求書の出し方</h3><p class="sum">講師責任者の確認でOKが出てから、<b>請求書提出専用のチャットワーク</b>に提出します。レッスンは1コマずつではなく、「レッスン費用」としてまとめて書きます。</p></div>
+        <div class="ch-head"><span class="no">CHAPTER 19</span><h3>請求書の出し方</h3><p class="sum">講師責任者の確認でOKが出てから、<b>請求書提出専用のチャットワーク</b>に提出します。レッスンは1コマずつではなく、「レッスン費用」としてまとめて書きます。</p></div>
         <div class="flow">
           <div class="st"><span class="who">講師</span><span class="what">その月に実施したレッスンを講師責任者に伝える</span></div>
           <div class="st hl"><span class="who">講師責任者</span><span class="what">録画の格納を確認し、実施日とコマ数をすべて突き合わせる。問題がなければOKを出す</span></div>
@@ -1535,7 +1665,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
               <tr><td class="okw">担当費用</td><td>新しく担当した受講生さんの名前（引き継いだ場合は「引き継ぎ」と書く）</td><td>5,000円</td></tr>
               <tr><td class="okw">LINE返信</td><td>対象月</td><td>5,000円</td></tr>
               <tr><td class="okw">作業会・シェア会・セミナー</td><td>実施日</td><td>個別に案内した金額</td></tr>
-              <tr><td class="okw">成果ボーナス</td><td>受講生さんの名前、達成した項目、達成日、証拠</td><td>第17章のとおり</td></tr>
+              <tr><td class="okw">成果ボーナス</td><td>受講生さんの名前、達成した項目、達成日、証拠</td><td>第18章のとおり</td></tr>
               <tr><td class="okw">経費</td><td>承認を得た日、内容（領収書を添付）</td><td>実費</td></tr>
             </tbody>
           </table>
@@ -1591,7 +1721,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
 
       <footer>
         <span>HASH HACK 講師マニュアル　2026年11月版</span>
-        <span>内容の変更は講師定例で話し合い、講師責任者が決めます（第13章）。</span>
+        <span>内容の変更は講師定例で話し合い、講師責任者が決めます（第14章）。</span>
       </footer>
     </div>
   </main>
