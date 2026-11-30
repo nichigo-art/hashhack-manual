@@ -713,6 +713,24 @@ td.okw { font-weight: 700; color: var(--ink); }
 .dm-drv .dm-ol { border: 1px solid #747775; color: #0b57d0; border-radius: 16px; }
 .dm-drv .dm-bl { background: #0b57d0; color: #fff; border-radius: 16px; }
 
+/* ---------- 休校のLINEテンプレート ---------- */
+.tplbox { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.tpl-head { padding: 14px 16px 12px; background: var(--tint-pk); }
+.tpl-t { margin: 0 0 10px; font-size: 13px; font-weight: 700; color: var(--pink); }
+.tpl-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tpl-tabs button { font: 700 13px/1.4 var(--jp); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; min-height: 38px; }
+.tpl-tabs button:hover { border-color: var(--pink-soft); }
+.tpl-tabs button[aria-selected="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
+.tpl-tabs button:focus-visible, .tpl-copy:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.tpl { padding: 16px; }
+.tpl-body { white-space: pre-wrap; font-size: 14px; line-height: 1.85; color: var(--txt); background: var(--surface); border-radius: 10px; padding: 16px 18px; max-width: 560px; }
+.tplbox mark, .ch .note mark { background: #fff1b8; color: #6b5200; border-radius: 3px; padding: 0 2px; }
+.tpl-foot { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.tpl-copy { font: 700 13.5px/1 var(--jp); color: #fff; background: var(--blue); border: 0; border-radius: 8px; padding: 11px 18px; cursor: pointer; }
+.tpl-ok { font-size: 13px; font-weight: 700; color: var(--ok); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tplbox mark, :root:not([data-theme="light"]) .ch .note mark { background: #5a4a12; color: #ffe9a3; } }
+:root[data-theme="dark"] .tplbox mark, :root[data-theme="dark"] .ch .note mark { background: #5a4a12; color: #ffe9a3; }
+
 .note { font-size: 13px; color: var(--muted); background: var(--surface); border-radius: 10px; padding: 12px 16px; line-height: 1.8; }
 .note b { color: var(--ink); }
 
@@ -857,6 +875,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
           <li><a href="#ch11"><span class="n">11</span><span>チャットと添削</span></a></li>
           <li><a href="#ch12"><span class="n">12</span><span>グルコン</span></a></li>
           <li><a href="#ch13"><span class="n">13</span><span>気づいて声をかける</span></a></li>
+          <li><a href="#kyuko"><span class="n">14</span><span>休校から再開するときの連絡</span></a></li>
         </ol>
       </div>
       <div class="part">
@@ -873,17 +892,17 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
       <div class="part">
         <span class="pl">PART 5</span><span class="pn">チーム編</span>
         <ol>
-          <li><a href="#ch14"><span class="n">14</span><span>講師定例とルールの決め直し</span></a></li>
-          <li><a href="#ch15"><span class="n">15</span><span>新しい講師の最初の1週間</span></a></li>
-          <li><a href="#leave"><span class="n">16</span><span>講師を辞めるとき</span></a></li>
+          <li><a href="#ch14"><span class="n">15</span><span>講師定例とルールの決め直し</span></a></li>
+          <li><a href="#ch15"><span class="n">16</span><span>新しい講師の最初の1週間</span></a></li>
+          <li><a href="#leave"><span class="n">17</span><span>講師を辞めるとき</span></a></li>
         </ol>
       </div>
       <div class="part">
         <span class="pl">PART 6</span><span class="pn">報酬編</span>
         <ol>
-          <li><a href="#ch16"><span class="n">17</span><span>報酬の項目と金額</span></a></li>
-          <li><a href="#ch17"><span class="n">18</span><span>成果ボーナス</span></a></li>
-          <li><a href="#ch18"><span class="n">19</span><span>請求書の出し方</span></a></li>
+          <li><a href="#ch16"><span class="n">18</span><span>報酬の項目と金額</span></a></li>
+          <li><a href="#ch17"><span class="n">19</span><span>成果ボーナス</span></a></li>
+          <li><a href="#ch18"><span class="n">20</span><span>請求書の出し方</span></a></li>
         </ol>
       </div>
       <div class="part">
@@ -911,7 +930,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
         <div class="side-panel">
           <span class="script" aria-hidden="true">Manual</span>
           <div class="hashtags"><span>#3つの約束</span><span>#基本ルール</span><span>#実務の流れ</span><span>#チーム</span><span>#報酬</span></div>
-          <div class="meta"><span>全6部・19章＋5週</span><span>2026年11月版</span></div>
+          <div class="meta"><span>全6部・20章＋5週</span><span>2026年11月版</span></div>
         </div>
       </section>
 
@@ -1113,7 +1132,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
               <p><b>録画を格納ツールにすぐ格納</b>（第9章）。そのほかの作業もここで</p></div>
           </div>
           <div class="ruler"><span>0分</span><span><span>40分</span><span>60分</span></span></div>
-          <p class="fig-n">録画が格納されていないレッスンは報酬の対象外です（第17章 第2条）。終わったらすぐ格納します。</p>
+          <p class="fig-n">録画が格納されていないレッスンは報酬の対象外です（第18章 第2条）。終わったらすぐ格納します。</p>
         </figure>
         <div class="steps">
           <div class="step"><span class="sn en">1</span><h4>先週のタスクの確認</h4><p>タスク管理シートを一緒に見て、できたものにチェックを入れる。</p></div>
@@ -1126,7 +1145,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
           <div class="art"><span class="an">第2条</span><div class="ab"><p>上の4つの順番で進める。2の「本人の口から話してもらう時間」は省かない。<span class="tag must">必須</span></p></div></div>
           <div class="art"><span class="an">第3条</span><div class="ab"><p>次のタスクは講師がタスク管理シートに書く。受講生さんが「次に何をすればいいか」をすぐ分かる書き方にする。<span class="tag must">必須</span></p></div></div>
           <div class="art"><span class="an">第4条</span><div class="ab"><p>ミーティングの中で、グルコンへの参加を勧める（第12章）。<span class="tag must">必須</span></p></div></div>
-          <div class="art"><span class="an">第5条</span><div class="ab"><p>レッスンは<b>1時間枠</b>で考える。40分のレッスンが終わったら、残りの15〜20分で録画の格納などの作業をする。<b>録画はレッスンが終わり次第すぐに格納する</b>（第17章 第2条）。<span class="tag must">必須</span></p></div></div>
+          <div class="art"><span class="an">第5条</span><div class="ab"><p>レッスンは<b>1時間枠</b>で考える。40分のレッスンが終わったら、残りの15〜20分で録画の格納などの作業をする。<b>録画はレッスンが終わり次第すぐに格納する</b>（第18章 第2条）。<span class="tag must">必須</span></p></div></div>
           <div class="art"><span class="an">第6条</span><div class="ab"><p>次回の日程は、ミーティングの中でお互いの都合を聞いて決める。<span class="tag tbd">検討中：受講生さんがカレンダーから予約する形に変える予定</span></p></div></div>
         </div>
       </section>
@@ -1366,11 +1385,11 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
           <div class="art"><span class="an">第2条</span><div class="ab"><p>予定を作るときに、「会議の記録」で<b>録画・文字起こし・Geminiのメモの3つをオン</b>にする。<span class="tag must">必須</span><span class="tag tbd">要確認：会社のアカウントで文字起こしとメモが使えるか</span></p></div></div>
           <div class="art"><span class="an">第3条</span><div class="ab"><p>レッスンにはパソコンから、開始時間より前に入る。<span class="tag must">必須</span></p></div></div>
           <div class="art"><span class="an">第4条</span><div class="ab"><p>始まったら、画面で録画が始まっているかを確かめる。始まっていなければ、その場で手で録画を始める。<span class="tag must">必須</span></p></div></div>
-          <div class="art"><span class="an">第5条</span><div class="ab"><p>終わったら、録画を<b>会社の格納ツール</b>にすぐ格納する。格納ツールは<b>HASHHACK 管理画面</b>（<a href="https://hashtag-biz.jp/cs" target="_blank" rel="noopener">hashtag-biz.jp/cs</a>）で、「レッスンと報酬」の「録画を提出」から、<b>録画のファイルをアップロード</b>するか、<b>GoogleドライブのURLを貼って</b>出す。どちらでもよい。<b>URLで出すときは、ドライブの共有の「一般的なアクセス」を「リンクを知っている全員」にしてからリンクをコピーする</b>（第8章 第5条・第17章 第2条）。<span class="tag must">必須</span><span class="tag tbd">要確認：提出の期限・ログインのしかた</span></p></div></div>
+          <div class="art"><span class="an">第5条</span><div class="ab"><p>終わったら、録画を<b>会社の格納ツール</b>にすぐ格納する。格納ツールは<b>HASHHACK 管理画面</b>（<a href="https://hashtag-biz.jp/cs" target="_blank" rel="noopener">hashtag-biz.jp/cs</a>）で、「レッスンと報酬」の「録画を提出」から、<b>録画のファイルをアップロード</b>するか、<b>GoogleドライブのURLを貼って</b>出す。どちらでもよい。<b>URLで出すときは、ドライブの共有の「一般的なアクセス」を「リンクを知っている全員」にしてからリンクをコピーする</b>（第8章 第5条・第18章 第2条）。<span class="tag must">必須</span><span class="tag tbd">要確認：提出の期限・ログインのしかた</span></p></div></div>
           <div class="art"><span class="an">第6条</span><div class="ab"><p>録画ができていなかったときは、すぐ講師責任者に報告し、文字起こしとGeminiのメモを一緒に出す。報酬の対象にするかは、講師責任者が記録を見て判断する。<span class="tag must">必須</span><span class="tag tbd">検討中</span></p></div></div>
           <div class="art"><span class="an">第7条</span><div class="ab"><p>文字起こしとメモを受講生さんに共有する決まりは、今はない。共有したいときは、講師責任者に相談する。<span class="tag rec">推奨</span></p></div></div>
           <div class="art"><span class="an">第8条</span><div class="ab"><p>レッスンを録画していることは、初回ミーティングで受講生さんに伝える（理由：今後の受講生さんへの対応の品質を上げるため）。<span class="tag must">必須</span></p></div></div>
-          <div class="art"><span class="an">第9条</span><div class="ab"><p>録画・文字起こし・メモは、受講生さんの大切な記録。会社の外に持ち出さない（第16章 第9条）。<span class="tag must">必須</span></p></div></div>
+          <div class="art"><span class="an">第9条</span><div class="ab"><p>録画・文字起こし・メモは、受講生さんの大切な記録。会社の外に持ち出さない（第17章 第9条）。<span class="tag must">必須</span></p></div></div>
         </div>
       </section>
 
@@ -1454,19 +1473,184 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
           </div>
         </figure>
         <figure class="fig" style="margin:0">
-          <figcaption class="fig-t">図：休会の流れ</figcaption>
+          <figcaption class="fig-t">図：休校の流れ</figcaption>
           <div class="flow">
             <div class="st"><span class="who">受講生さんが申し込む</span><span class="what">公式LINEのリッチメニューのフォームから。期間は本人が決める</span></div>
-            <div class="st"><span class="who">休会中</span><span class="what">講師からは無理に連絡しない</span></div>
-            <div class="st hl"><span class="who">期間が終わる</span><span class="what">できる限りそのタイミングで、講師からLINEで声をかける</span></div>
+            <div class="st"><span class="who">休校中</span><span class="what">講師からは無理に連絡しない。レッスンはしない</span></div>
+            <div class="st hl"><span class="who">期間が終わる</span><span class="what">できる限りそのタイミングで、講師からLINEで声をかける（第14章のテンプレート）</span></div>
             <div class="st"><span class="who">返事がない</span><span class="what">何回・いつまで声をかけるか <span class="tag tbd" style="margin-left:0">要確認</span></span></div>
           </div>
         </figure>
         <div class="arts">
           <div class="art"><span class="an">第1条</span><div class="ab"><p>受講生さんからの連絡が<b>2週間</b>途絶えたら、課題の催促ではなく、様子を気遣う連絡を講師から送る。<span class="tag must">必須</span></p></div></div>
           <div class="art"><span class="an">第2条</span><div class="ab"><p>家庭や体調の事情で動けないときは、まず気遣う。課題の話はしない。再開の目安だけ一緒に決める。<span class="tag must">必須</span></p></div></div>
-          <div class="art"><span class="an">第3条</span><div class="ab"><p>休会の期間は受講生さんが決める。申し込みは、公式LINE（Lステップ）のリッチメニューにあるフォームから行ってもらう。<span class="tag must">必須</span></p></div></div>
-          <div class="art"><span class="an">第4条</span><div class="ab"><p>休会期間が終わったら、<b>できる限りそのタイミングで</b>講師からLINEで声をかける。<span class="tag must">必須</span></p><p class="nt">返事がない場合に何回・いつまで声をかけ、どこで運営に引き継ぐか：<span class="tag tbd" style="margin-left:0">要確認</span></p></div></div>
+          <div class="art"><span class="an">第3条</span><div class="ab"><p>休校の期間は受講生さんが決める（上限なし・3回まで）。申し込みは、公式LINE（Lステップ）のリッチメニューにあるフォームから行ってもらう。<span class="tag must">必須</span></p></div></div>
+          <div class="art"><span class="an">第4条</span><div class="ab"><p>休校期間が終わったら、<b>できる限りそのタイミングで</b>講師からLINEで声をかける。文面は第14章のテンプレートを使う。<span class="tag must">必須</span></p><p class="nt">返事がない場合に何回・いつまで声をかけ、どこで運営に引き継ぐか：<span class="tag tbd" style="margin-left:0">要確認</span></p></div></div>
+        </div>
+      </section>
+
+      <section class="ch" id="kyuko">
+        <div class="ch-head"><span class="no">CHAPTER 14</span><h3>休校から再開するときの連絡（LINEテンプレート）</h3><p class="sum">休校の終わり（再開日）は決まっているのに、再開の連絡がまだない受講生さんに、担当の講師から送るLINEです。休んだ理由に合わせて、5つのテンプレートから選びます。</p></div>
+
+        <div class="nums">
+          <div class="numc"><span class="lb">休める長さ</span><span class="v">上限<small>なし</small></span><span class="d">期間は受講生さんが決める</span></div>
+          <div class="numc"><span class="lb">休校できる回数</span><span class="v"><span class="en">3</span><small>回まで</small></span><span class="d">延ばすときの数え方は<span class="tag tbd">要確認</span></span></div>
+          <div class="numc"><span class="lb">休校中にできること</span><span class="v">視聴<small>のみ</small></span><span class="d">レッスンは受けられない。コンテンツは見られる</span></div>
+        </div>
+
+        <figure class="fig" style="margin:0">
+          <figcaption class="fig-t">図：再開日を過ぎてから、レッスン再開まで</figcaption>
+          <div class="flow">
+            <div class="st"><span class="who">再開日を過ぎる</span><span class="what">受講生さんから再開の連絡がない</span></div>
+            <div class="st hl"><span class="who">担当講師がLINE</span><span class="what">休んだ理由に合うテンプレートを選び、〇〇を書きかえて送る</span></div>
+            <div class="st"><span class="who">返事が来る</span><span class="what">最初のレッスンの日程を決める。まだ難しいときは講師責任者に相談</span></div>
+            <div class="st"><span class="who">返事がない</span><span class="what">何回・いつまで送るか <span class="tag tbd" style="margin-left:0">要確認</span></span></div>
+          </div>
+        </figure>
+
+        <div class="tplbox">
+          <div class="tpl-head">
+            <p class="tpl-t">休んだ理由を選んでください</p>
+            <div class="tpl-tabs" role="tablist" aria-label="休んだ理由">
+              <button type="button" role="tab" aria-selected="true" data-t="t0">理由がわからない・その他</button>
+              <button type="button" role="tab" aria-selected="false" data-t="t1">ご自身の体調不良</button>
+              <button type="button" role="tab" aria-selected="false" data-t="t2">お子さんの体調不良</button>
+              <button type="button" role="tab" aria-selected="false" data-t="t3">ご家族の介護</button>
+              <button type="button" role="tab" aria-selected="false" data-t="t4">妊娠・出産</button>
+            </div>
+          </div>
+
+          <div class="tpl" id="t0" role="tabpanel">
+            <div class="tpl-body"><mark>〇〇</mark>さん、こんにちは😊
+担当の<mark>△△</mark>です。
+
+休校期間が<mark>〇月〇日</mark>までだったので、
+その後いかがお過ごしかなと思い、ご連絡しました🌱
+
+そろそろ再開できそうでしたら、
+最初のレッスンの日程を決めませんか？
+
+①<mark>〇月〇日（〇）〇時〜</mark>
+②<mark>〇月〇日（〇）〇時〜</mark>
+③<mark>〇月〇日（〇）〇時〜</mark>
+
+ご都合のよいものがあれば番号で教えてください📅
+合わないときは、再開できそうな時期を教えてもらえたら、また候補を出しますね。
+
+もう少し時間が必要なときも、遠慮なく言ってくださいね。
+<mark>〇〇</mark>さんのペースで大丈夫です☺️</div>
+            <div class="tpl-foot"><button type="button" class="tpl-copy">コピーする</button><span class="tpl-ok" aria-live="polite"></span></div>
+          </div>
+
+          <div class="tpl" id="t1" role="tabpanel" hidden>
+            <div class="tpl-body"><mark>〇〇</mark>さん、こんにちは😊
+担当の<mark>△△</mark>です。
+
+休校期間が<mark>〇月〇日</mark>までだったので、ご連絡しました。
+その後、お体の具合はいかがですか？
+無理をされていないか、気になっていました🍀
+
+体調が落ち着いていたら、
+再開のレッスンで、今の<mark>〇〇</mark>さんに合った進め方を一緒に考えましょう✨
+
+①<mark>〇月〇日（〇）〇時〜</mark>
+②<mark>〇月〇日（〇）〇時〜</mark>
+③<mark>〇月〇日（〇）〇時〜</mark>
+
+ご都合のよいものがあれば、番号で教えてください📅
+
+「まだ本調子じゃないな」というときは、お返事は一言だけでも大丈夫です。
+動画を見るところから、ゆっくり再開することもできますよ。
+お体をいちばんに考えてくださいね☺️</div>
+            <div class="tpl-foot"><button type="button" class="tpl-copy">コピーする</button><span class="tpl-ok" aria-live="polite"></span></div>
+          </div>
+
+          <div class="tpl" id="t2" role="tabpanel" hidden>
+            <div class="tpl-body"><mark>〇〇</mark>さん、こんにちは😊
+担当の<mark>△△</mark>です。
+
+休校期間が<mark>〇月〇日</mark>までだったので、ご連絡しました。
+その後、お子さんの具合はいかがですか？
+看病が続いて、<mark>〇〇</mark>さんもお疲れが出ていないか気になっていました🍀
+
+少し落ち着いてきたら、
+今の生活リズムに合わせた進め方を、レッスンで一緒に決めましょう✨
+
+①<mark>〇月〇日（〇）〇時〜</mark>
+②<mark>〇月〇日（〇）〇時〜</mark>
+③<mark>〇月〇日（〇）〇時〜</mark>
+
+ご都合のよいものがあれば、番号で教えてください📅
+お子さんの様子しだいで、あとから日程を変えても大丈夫です。
+まだ難しいときも、気軽に教えてくださいね☺️</div>
+            <div class="tpl-foot"><button type="button" class="tpl-copy">コピーする</button><span class="tpl-ok" aria-live="polite"></span></div>
+          </div>
+
+          <div class="tpl" id="t3" role="tabpanel" hidden>
+            <div class="tpl-body"><mark>〇〇</mark>さん、こんにちは😊
+担当の<mark>△△</mark>です。
+
+休校期間が<mark>〇月〇日</mark>までだったので、ご連絡しました。
+ご家族のこと、その後いかがでしょうか。
+毎日のお世話の中で、<mark>〇〇</mark>さんご自身も無理をされていないか気になっていました🍀
+
+レッスンは、ご予定に合わせて時間を決められます。
+少しずつでも再開できそうでしたら、日程を決めませんか？
+
+①<mark>〇月〇日（〇）〇時〜</mark>
+②<mark>〇月〇日（〇）〇時〜</mark>
+③<mark>〇月〇日（〇）〇時〜</mark>
+
+「朝なら大丈夫」「夜のほうがいい」など希望があれば、それに合わせて候補を出し直しますね📅
+まだ難しい時期でしたら、そのまま教えてください。
+今の状況に合わせて、一緒に考えます☺️</div>
+            <div class="tpl-foot"><button type="button" class="tpl-copy">コピーする</button><span class="tpl-ok" aria-live="polite"></span></div>
+          </div>
+
+          <div class="tpl" id="t4" role="tabpanel" hidden>
+            <div class="tpl-body"><mark>〇〇</mark>さん、こんにちは😊
+担当の<mark>△△</mark>です。
+
+休校期間が<mark>〇月〇日</mark>までだったので、ご連絡しました。
+その後、お体の具合はいかがですか？🌸
+毎日いろいろな変化がある時期だと思うので、無理をされていないか気になっていました。
+
+再開の時期は、<mark>〇〇</mark>さんのお体と毎日の生活をいちばんに考えて決めましょう。
+レッスンはおうちからパソコンで参加できるので、ご都合のよい時間に合わせます。
+
+①<mark>〇月〇日（〇）〇時〜</mark>
+②<mark>〇月〇日（〇）〇時〜</mark>
+③<mark>〇月〇日（〇）〇時〜</mark>
+
+ご都合のよいものがあれば、番号で教えてください📅
+もう少し先がよければ、「〇月ごろ」くらいの目安でも大丈夫です。
+お返事は、落ち着いたときで大丈夫ですよ☺️</div>
+            <div class="tpl-foot"><button type="button" class="tpl-copy">コピーする</button><span class="tpl-ok" aria-live="polite"></span></div>
+          </div>
+        </div>
+        <p class="note">黄色の<mark>〇〇</mark>のところを書きかえてから送ります。<mark>〇〇</mark>＝受講生さんの名前、<mark>△△</mark>＝講師の名前、<mark>〇月〇日</mark>＝休校が終わった日、①〜③＝講師が出せるレッスンの日時（1時間枠がとれる日時）。文は、自分の言葉に変えてかまいません。</p>
+
+        <div class="tbl">
+          <table>
+            <thead><tr><th>休んだ理由</th><th>気をつけること</th><th>言わないこと</th></tr></thead>
+            <tbody>
+              <tr><td class="okw">理由がわからない・その他</td><td>理由はたずねず、「その後いかがですか」だけにする</td><td>「どうしてお休みしたんですか？」</td></tr>
+              <tr><td class="okw">ご自身の体調不良</td><td>病名や治療のことは聞かない。一言だけの返事でよいと伝える</td><td>「もう治りましたか？」「早く戻りましょう」</td></tr>
+              <tr><td class="okw">お子さんの体調不良</td><td>お子さんと、看病した本人の両方を気遣う。日程はあとから変えてよいと伝える</td><td>「お子さんは何の病気でしたか？」</td></tr>
+              <tr><td class="okw">ご家族の介護</td><td>介護の内容は聞かない。時間帯の希望に合わせると伝える</td><td>「介護はいつまで続きそうですか？」</td></tr>
+              <tr><td class="okw">妊娠・出産</td><td>妊娠・出産の経過には、こちらから触れない。お祝いは、本人から報告があってから伝える</td><td>「ご出産おめでとうございます！」（本人の報告より先に）「赤ちゃんは元気ですか？」</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="arts">
+          <div class="art"><span class="an">第1条</span><div class="ab"><p>休校の再開日を過ぎても受講生さんから連絡がないときは、<b>担当の講師</b>から、休んだ理由に合うテンプレートでLINEを送る。<span class="tag must">必須</span></p></div></div>
+          <div class="art"><span class="an">第2条</span><div class="ab"><p>LINEで返してもらうのは、<b>再開できる時期</b>と<b>最初のレッスンの日程</b>の2つだけ。日程は、講師から候補を3つ出して選んでもらう。<span class="tag rec">推奨</span></p></div></div>
+          <div class="art"><span class="an">第3条</span><div class="ab"><p>体調・ご家族・妊娠・出産のくわしいことは、講師からは聞かない。本人が話してくれたときは、受け止めて気遣う（第13章 第2条）。<span class="tag must">必須</span></p></div></div>
+          <div class="art"><span class="an">第4条</span><div class="ab"><p>「早く」「遅れている」「もったいない」など、急かす言葉は使わない。<span class="tag must">必須</span></p></div></div>
+          <div class="art"><span class="an">第5条</span><div class="ab"><p>休校中は、レッスンをしない。講座のコンテンツは見られるので、「動画を見るところから再開できる」と伝えてよい。<span class="tag must">必須</span></p></div></div>
+          <div class="art"><span class="an">第6条</span><div class="ab"><p>「まだ難しい」と返事が来たら、講師の判断で休校を延ばさず、講師責任者に相談する。休校は受講期間の中で<b>3回まで</b>。<span class="tag must">必須</span><span class="tag tbd">要確認：延ばすときの手続きと、3回の数え方</span></p></div></div>
+          <div class="art"><span class="an">第7条</span><div class="ab"><p>返事がないときに、何回・いつまで送り、どこで講師責任者に引き継ぐか。<span class="tag tbd">要確認</span></p></div></div>
         </div>
       </section>
 
@@ -1768,7 +1952,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
       <div class="part-head"><span class="pl">PART 5</span><h2>チーム編</h2><p>講師同士で品質をそろえ、マニュアルを育てていくための決まりです。</p></div>
 
       <section class="ch" id="ch14">
-        <div class="ch-head"><span class="no">CHAPTER 14</span><h3>講師定例とルールの決め直し</h3><p class="sum">このマニュアルの基準は、講師責任者のやり方です。もっとよい方法が見つかったら、講師定例で話し合って決め直します。</p></div>
+        <div class="ch-head"><span class="no">CHAPTER 15</span><h3>講師定例とルールの決め直し</h3><p class="sum">このマニュアルの基準は、講師責任者のやり方です。もっとよい方法が見つかったら、講師定例で話し合って決め直します。</p></div>
         <div class="bracket">
           <div class="box"><span class="lb">EVERY WEEK</span><h4>講師定例で話すこと</h4><ul><li>キャンセル率（クーリングオフのキャンセル率。欠席の割合ではない）</li><li>担当の受講生さんの状況</li><li>対応に迷った場面と、その対応</li><li>3つの約束に沿ったよい対応の共有</li></ul></div>
           <div class="box"><span class="lb">UPDATE</span><h4>ルールを変えるとき</h4><ul><li>講師が変えたほうがよいと思ったら、講師定例で提案する</li><li>講師同士で話し合い、講師責任者が決める</li><li>決まったことは、このマニュアルに書き足す</li><li>マニュアルが変わるまでは、今のルールで動く</li></ul></div>
@@ -1780,7 +1964,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
       </section>
 
       <section class="ch" id="ch15">
-        <div class="ch-head"><span class="no">CHAPTER 15</span><h3>新しい講師の最初の1週間</h3><p class="sum">マニュアルを読み、初回ミーティングを1回見学し、流れを説明できるようになったら担当を持てます。</p></div>
+        <div class="ch-head"><span class="no">CHAPTER 16</span><h3>新しい講師の最初の1週間</h3><p class="sum">マニュアルを読み、初回ミーティングを1回見学し、流れを説明できるようになったら担当を持てます。</p></div>
         <div class="days">
           <div class="day"><span class="dn">STEP 1</span><h4>マニュアルを熟読する</h4><p>第1章から付録まで全部。特に第3章・第4章・第7章と「最初の5週間」。</p></div>
           <div class="day"><span class="dn">STEP 2</span><h4>初回ミーティングを見学する</h4><p>講師責任者の初回ミーティングを1回見学する。</p></div>
@@ -1802,7 +1986,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
       </section>
 
       <section class="ch" id="leave">
-        <div class="ch-head"><span class="no">CHAPTER 16</span><h3>講師を辞めるとき</h3><p class="sum">途中で辞めるときも、最後まで責任を持って引き継ぎます。受講生さんが不安なく、新しい講師と向き合えるようにするためです。</p></div>
+        <div class="ch-head"><span class="no">CHAPTER 17</span><h3>講師を辞めるとき</h3><p class="sum">途中で辞めるときも、最後まで責任を持って引き継ぎます。受講生さんが不安なく、新しい講師と向き合えるようにするためです。</p></div>
         <div class="months">
           <div class="mo key"><span class="when">1ヶ月前まで<small>辞める講師</small></span><span class="what">講師責任者の個人LINEに、辞めることを伝える。<span class="nt">最終日は、できる限り月末にする。</span></span></div>
           <div class="mo"><span class="when">1〜2週間前まで<small>講師責任者</small></span><span class="what">新しい講師を決める。</span></div>
@@ -1824,7 +2008,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
           <div class="art"><span class="an">第5条</span><div class="ab"><p>引き継ぎシートは、最終日の<b>1週間前まで</b>に出す。5つのシートと、受講生さんごとの状況メモは必ず引き継ぐ。<span class="tag must">必須</span></p></div></div>
           <div class="art"><span class="an">第6条</span><div class="ab"><p>新しい講師は、間に合えば最終日までのレッスンに立ち会う。難しければ録画を見て、受講生さんの様子をつかんでおく。<span class="tag must">必須</span></p></div></div>
           <div class="art"><span class="an">第7条</span><div class="ab"><p>新しい講師との顔合わせ（最初のレッスン）は、新しい講師だけで行う。<span class="tag must">必須</span></p></div></div>
-          <div class="art"><span class="an">第8条</span><div class="ab"><p>報酬は次のとおり（第17章・第18章）。<span class="tag must">必須</span></p><ul><li>最終月のLINE返信報酬は満額</li><li><b>引き継ぎ費用</b>：引き継いだ新しい講師にも、担当費用として<b>受講生さん1人につき5,000円</b>が発生する。引き継いだ翌月に支払う</li><li>辞めたあとに受講生さんが成果を出した場合、成果ボーナスは新しい講師に支払う</li></ul></div></div>
+          <div class="art"><span class="an">第8条</span><div class="ab"><p>報酬は次のとおり（第18章・第19章）。<span class="tag must">必須</span></p><ul><li>最終月のLINE返信報酬は満額</li><li><b>引き継ぎ費用</b>：引き継いだ新しい講師にも、担当費用として<b>受講生さん1人につき5,000円</b>が発生する。引き継いだ翌月に支払う</li><li>辞めたあとに受講生さんが成果を出した場合、成果ボーナスは新しい講師に支払う</li></ul></div></div>
           <div class="art"><span class="an">第9条</span><div class="ab"><p>辞めたあとは、次のことを守る。<span class="tag must">必須</span></p><ul><li>受講生さんに個人的に連絡しない（勧誘や引き抜きを含む）</li><li>シート、録画、LINEのやり取りを持ち出さない</li><li>最終日に、受講生さんのデータへのアクセス権を返す</li></ul></div></div>
           <div class="art"><span class="an">第10条</span><div class="ab"><p>体調不良などで1ヶ月前に伝えられない場合は、講師責任者が受講生さんへの連絡と引き継ぎを代わりに行う。辞める講師は、できる範囲で引き継ぎシートだけは出す。<span class="tag must">必須</span></p></div></div>
         </div>
@@ -1834,7 +2018,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
       <div class="part-head"><span class="pl">PART 6</span><h2>報酬編</h2><p>実施した分をきちんとお支払いするための決まりです。全講師で同じルールを使います。</p></div>
 
       <section class="ch" id="ch16">
-        <div class="ch-head"><span class="no">CHAPTER 17</span><h3>報酬の項目と金額</h3><p class="sum">報酬は、この章と第18章にある項目だけです。ここにない項目は、請求する前に講師責任者へ相談してください。</p></div>
+        <div class="ch-head"><span class="no">CHAPTER 18</span><h3>報酬の項目と金額</h3><p class="sum">報酬は、この章と第19章にある項目だけです。ここにない項目は、請求する前に講師責任者へ相談してください。</p></div>
         <div class="nums">
           <div class="numc"><span class="lb">レッスン 1コマ40分</span><span class="v"><span class="en">750–2,000</span><small>円</small></span><span class="d">ランクで決まる</span></div>
           <div class="numc"><span class="lb">担当費用</span><span class="v"><span class="en">5,000</span><small>円</small></span><span class="d">受講生さん1人につき1回限り。引き継いだ講師にも発生</span></div>
@@ -1849,7 +2033,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
               <tr><td class="okw">LINE返信</td><td>5,000円</td><td>講師1人につき毎月</td></tr>
               <tr><td class="okw">正月ボーナス</td><td>レッスン単価の2倍</td><td>1月1日〜3日に実施したレッスン</td></tr>
               <tr><td class="okw">作業会・シェア会・セミナー</td><td>担当者に個別に案内</td><td>担当者1人、1回ごと</td></tr>
-              <tr><td class="okw">成果ボーナス</td><td>2,000〜5,000円</td><td>達成ごと（第18章）</td></tr>
+              <tr><td class="okw">成果ボーナス</td><td>2,000〜5,000円</td><td>達成ごと（第19章）</td></tr>
             </tbody>
           </table>
         </div>
@@ -1882,13 +2066,13 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
           <div class="art"><span class="an">第3条</span><div class="ab"><p>レッスンは週1回が基準。2週に1回にするのは、受講生さんが希望し、講師責任者が承認した場合だけ。理由をシートに残す。<span class="tag tbd">要確認</span></p></div></div>
           <div class="art"><span class="an">第4条</span><div class="ab"><p>支払いの対象は、実施したレッスンだけ。実施しなかった回と、受講生さんの都合でキャンセルになった回は対象外（第4章 第7条）。<span class="tag must">必須</span></p><p>だからこそ、キャンセルにならない工夫を<b>講師自身が考えて実行する</b>。当日朝のリマインド（第4章 第6条）に加えて、受講生さんに合った声かけを続ける。<span class="tag must">必須</span></p><p class="nt">工夫の例：日程を決めるときに受講生さんの予定を一緒に確認する／都合が悪くなったら早めに連絡してもらうよう伝えておく／レッスンで何をするかを前もって伝え、参加したくなる理由をつくる。</p></div></div>
           <div class="art"><span class="an">第5条</span><div class="ab"><p>講師定例は報酬の対象外。<span class="tag must">必須</span></p></div></div>
-          <div class="art"><span class="an">第6条</span><div class="ab"><p>担当費用は、受講生さん1人につき1回だけ請求する。<span class="tag must">必須</span><span class="tag tbd">要確認：支払う時期、クーリングオフ・途中解約の場合の扱い</span></p><p class="nt">講師が辞めて担当が代わった場合は、引き継いだ新しい講師にも担当費用（引き継ぎ費用）として受講生さん1人につき5,000円を、引き継いだ翌月に支払う（第16章 第8条）。</p></div></div>
+          <div class="art"><span class="an">第6条</span><div class="ab"><p>担当費用は、受講生さん1人につき1回だけ請求する。<span class="tag must">必須</span><span class="tag tbd">要確認：支払う時期、クーリングオフ・途中解約の場合の扱い</span></p><p class="nt">講師が辞めて担当が代わった場合は、引き継いだ新しい講師にも担当費用（引き継ぎ費用）として受講生さん1人につき5,000円を、引き継いだ翌月に支払う（第17章 第8条）。</p></div></div>
           <div class="art"><span class="an">第7条</span><div class="ab"><p>ランクは3ヶ月に1回査定する。上の目安に加えて、返信（6時間以内）、講師定例への参加、タスク管理シートの記入を確認する。<span class="tag tbd">要確認：確認項目</span></p></div></div>
         </div>
       </section>
 
       <section class="ch" id="ch17">
-        <div class="ch-head"><span class="no">CHAPTER 18</span><h3>成果ボーナス</h3><p class="sum">受講生さんの成果を、講師の報酬にも反映します。講師責任者が証拠を確認してから支払います。</p></div>
+        <div class="ch-head"><span class="no">CHAPTER 19</span><h3>成果ボーナス</h3><p class="sum">受講生さんの成果を、講師の報酬にも反映します。講師責任者が証拠を確認してから支払います。</p></div>
         <figure class="fig" style="margin:0">
           <figcaption class="fig-t">図：受講生さんの成果と、講師へのボーナス</figcaption>
           <div class="road">
@@ -1925,12 +2109,12 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
           <div class="art"><span class="an">第3条</span><div class="ab"><p>売上のボーナスは段階制。受講開始後のSNS経由の売上が<b>1万円・5万円・10万円・20万円</b>の各段階に初めて届いたときに、<b>それぞれ5,000円</b>を支払う。同じ段階で毎月支払うことはしない。<span class="tag must">必須</span><span class="tag tbd">現段階の内容。今後見直すことがあります</span></p><p class="nt">例：受講生さんの売上が1万円に届いたら5,000円、その後5万円に届いたらさらに5,000円。翌月も1万円を超えても、1万円の段階のボーナスはもう支払わない。</p></div></div>
           <div class="art"><span class="an">第4条</span><div class="ab"><p>フォロワー数や入金の画面を、受講生さんの了解を得て提出する。<span class="tag must">必須</span></p></div></div>
           <div class="art"><span class="an">第5条</span><div class="ab"><p>ボーナスのために受講生さんに無理をさせない。成果や金額を約束しない（第5章）。<span class="tag must">必須</span></p></div></div>
-          <div class="art"><span class="an">第6条</span><div class="ab"><p>講師が辞めたあとに受講生さんが成果を出した場合は、新しい講師に支払う（第16章）。<span class="tag must">必須</span></p></div></div>
+          <div class="art"><span class="an">第6条</span><div class="ab"><p>講師が辞めたあとに受講生さんが成果を出した場合は、新しい講師に支払う（第17章）。<span class="tag must">必須</span></p></div></div>
         </div>
       </section>
 
       <section class="ch" id="ch18">
-        <div class="ch-head"><span class="no">CHAPTER 19</span><h3>請求書の出し方</h3><p class="sum">講師責任者の確認でOKが出てから、<b>請求書提出専用のチャットワーク</b>に提出します。レッスンは1コマずつではなく、「レッスン費用」としてまとめて書きます。</p></div>
+        <div class="ch-head"><span class="no">CHAPTER 20</span><h3>請求書の出し方</h3><p class="sum">講師責任者の確認でOKが出てから、<b>請求書提出専用のチャットワーク</b>に提出します。レッスンは1コマずつではなく、「レッスン費用」としてまとめて書きます。</p></div>
         <div class="flow">
           <div class="st"><span class="who">講師</span><span class="what">その月に実施したレッスンを講師責任者に伝える</span></div>
           <div class="st hl"><span class="who">講師責任者</span><span class="what">録画の格納を確認し、実施日とコマ数をすべて突き合わせる。問題がなければOKを出す</span></div>
@@ -1956,7 +2140,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
               <tr><td class="okw">担当費用</td><td>新しく担当した受講生さんの名前（引き継いだ場合は「引き継ぎ」と書く）</td><td>5,000円</td></tr>
               <tr><td class="okw">LINE返信</td><td>対象月</td><td>5,000円</td></tr>
               <tr><td class="okw">作業会・シェア会・セミナー</td><td>実施日</td><td>個別に案内した金額</td></tr>
-              <tr><td class="okw">成果ボーナス</td><td>受講生さんの名前、達成した項目、達成日、証拠</td><td>第18章のとおり</td></tr>
+              <tr><td class="okw">成果ボーナス</td><td>受講生さんの名前、達成した項目、達成日、証拠</td><td>第19章のとおり</td></tr>
               <tr><td class="okw">経費</td><td>承認を得た日、内容（領収書を添付）</td><td>実費</td></tr>
             </tbody>
           </table>
@@ -2012,7 +2196,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
 
       <footer>
         <span>HASH HACK 講師マニュアル　2026年11月版</span>
-        <span>内容の変更は講師定例で話し合い、講師責任者が決めます（第14章）。</span>
+        <span>内容の変更は講師定例で話し合い、講師責任者が決めます（第15章）。</span>
       </footer>
     </div>
   </main>
@@ -2161,6 +2345,24 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
     d.demoGo = go; d.demoPlay = function () { setPlay(true); go(0, true); };
     reset(); scale(); paint();
     playBtn.textContent = '▶ 再生';
+  });
+  // 休校のLINEテンプレート：タブとコピー
+  document.querySelectorAll('.tplbox').forEach(function (box) {
+    var tabs = box.querySelectorAll('.tpl-tabs button');
+    tabs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        tabs.forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+        box.querySelectorAll('.tpl').forEach(function (p) { p.hidden = p.id !== b.getAttribute('data-t'); });
+      });
+    });
+    box.querySelectorAll('.tpl-copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var pane = btn.closest('.tpl'), text = pane.querySelector('.tpl-body').textContent, ok = pane.querySelector('.tpl-ok');
+        function done() { ok.textContent = 'コピーしました。〇〇を書きかえてから送ってください'; setTimeout(function () { ok.textContent = ''; }, 4000); }
+        function fallback() { var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) { ok.textContent = 'コピーできませんでした。文を長押しして選んでください'; } t.remove(); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+      });
+    });
   });
 })();
 </script>
