@@ -674,6 +674,29 @@ td.okw { font-weight: 700; color: var(--ink); }
 .dm-adm .dm-field { border: 2px dashed #c6ccd1; border-radius: 6px; padding: 14px 10px; font-size: 11px; color: #666; line-height: 1.7; text-align: center; }
 .dm-adm .dm-dsub { align-self: flex-end; background: #4f7f8e; color: #fff; }
 
+.dm-win.off { display: none; }
+.dm-drv .dm-dtop { display: flex; align-items: center; gap: 14px; padding: 9px 14px; border-bottom: 1px solid #e3e3e3; }
+.dm-drv .dm-dtop b { font-size: 14px; color: #3c4043; }
+.dm-drv .dm-path { font-size: 11.5px; color: #5f6368; } .dm-drv .dm-path em { font-style: normal; color: #202124; font-weight: 700; }
+.dm-drv .dm-files { padding: 6px 14px; }
+.dm-drv .dm-fl { display: flex; align-items: center; justify-content: space-between; padding: 9px 6px; border-bottom: 1px solid #eee; font-size: 12px; }
+.dm-drv .dm-hd { color: #5f6368; font-size: 10.5px; padding: 4px 6px; }
+.dm-drv .dm-fi { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 3px; color: #fff; font-style: normal; font-size: 9px; margin-right: 10px; vertical-align: -4px; }
+.dm-drv .dm-fi.v { background: #d93025; } .dm-drv .dm-fi.d { background: #4285f4; }
+.dm-drv .dm-more { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; color: #5f6368; }
+.dm-drv .dm-menu { position: absolute; right: 40px; top: 120px; width: 190px; background: #fff; border-radius: 6px; box-shadow: 0 4px 18px rgba(0,0,0,.22); padding: 6px 0; font-size: 12px; z-index: 5; }
+.dm-drv .dm-menu div { padding: 7px 14px; }
+.dm-drv .dm-menu .dm-sep { padding: 6px 14px 2px; border-top: 1px solid #eee; margin-top: 4px; font-size: 10px; color: #888; }
+.dm-adm .dm-dlg { width: 340px; }
+.dm-adm .dm-seg { display: flex; border: 1px solid #ccd1d5; border-radius: 6px; overflow: hidden; font-size: 11px; font-weight: 700; }
+.dm-adm .dm-seg span { flex: 1; text-align: center; padding: 6px 4px; color: #555; }
+.dm-adm .dm-seg .dm-on { background: #4f7f8e; color: #fff; }
+.dm-adm .dm-drop { border: 2px dashed #c6ccd1; border-radius: 6px; padding: 14px 10px; font-size: 11px; color: #666; line-height: 1.7; text-align: center; }
+.dm-adm .dm-drop u { color: #12866f; }
+.dm-adm .dm-fname { margin-top: 8px; font-size: 11px; font-weight: 700; color: #12866f; background: #e3f5ef; border-radius: 4px; padding: 5px 8px; }
+.dm-adm .dm-in { border: 1px solid #ccd1d5; border-radius: 4px; padding: 7px 8px; min-height: 30px; font-size: 11px; color: #333; }
+.dm-adm .dm-in:empty::before { content: "https://drive.google.com/..."; color: #aaa; }
+
 .note { font-size: 13px; color: var(--muted); background: var(--surface); border-radius: 10px; padding: 12px 16px; line-height: 1.8; }
 .note b { color: var(--ink); }
 
@@ -1191,22 +1214,32 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
             <div class="tr l3"><span class="tn">レッスンごとのフォルダ</span></div>
             <div class="tr l4 files"><span class="f v">録画（動画）</span><span class="f d">文字起こし（ドキュメント）</span><span class="f d">Geminiのメモ（ドキュメント）</span></div>
           </div>
-          <p class="fig-n">終わってしばらくすると、録画とメモのリンクがメールでも届きます。長いレッスンほど、録画ができあがるまで時間がかかります。録画は、ここから<b>会社の格納ツール（HASHHACK 管理画面）</b>に提出します。</p>
+          <p class="fig-n">終わってしばらくすると、録画とメモのリンクがメールでも届きます。長いレッスンほど、録画ができあがるまで時間がかかります。録画は<b>会社の格納ツール（HASHHACK 管理画面）</b>に提出します。出し方は、<b>①録画をダウンロードしてファイルをアップロードする</b>か、<b>②録画のGoogleドライブのリンク（URL）を貼る</b>かのどちらかです。</p>
         </figure>
         <figure class="fig" style="margin:0">
-          <figcaption class="fig-t">動きで見る：録画を格納ツール（HASHHACK 管理画面）に提出する</figcaption>
-          <div class="demo" data-steps='[
-            {"t":"HASHHACK 管理画面（hashtag-biz.jp/cs）を開き、左の「レッスンと報酬」を開きます","a":[["click","nav"]]},
-            {"t":"「レッスンとキャンセル」の右上にある「録画を提出」を押します","a":[["click","sub"],["show","dlg"]]},
-            {"t":"提出する録画を入れて「提出」を押します（この画面で入れる内容は確認中です）","a":[["click","dsub"],["hide","dlg"]]},
-            {"t":"一覧に「日付_受講生さんの名前」の録画が付き、「提出ずみ」になれば完了です","a":[["show","new"],["flash","new"]]}
-          ]'>
+          <figcaption class="fig-t">動きで見る：録画を提出する ① ファイルをアップロード</figcaption>
+          <div class="demo" data-steps='[{"t": "Googleドライブの「Google Meet」フォルダで、そのレッスンのフォルダを開きます", "a": [["click", "rec"]]}, {"t": "録画の「⋮」を押して、「ダウンロード」を選びます", "a": [["click", "more"], ["show", "menu"], ["click", "dl"], ["hide", "menu"], ["toast", "ダウンロードしています"]]}, {"t": "HASHHACK 管理画面（hashtag-biz.jp/cs）の「レッスンと報酬」で、「録画を提出」を押します", "a": [["hide", "drv"], ["show", "adm"], ["click", "sub"], ["show", "dlg"]]}, {"t": "「ファイルをアップロード」で、ダウンロードした録画を選びます", "a": [["click", "pick"], ["show", "fname"]]}, {"t": "「提出」を押します。一覧に「日付_受講生さんの名前」が付き、「提出ずみ」になれば完了です", "a": [["click", "dsub"], ["hide", "dlg"], ["show", "new"], ["flash", "new"]]}]'>
             <div class="demo-stage" aria-hidden="true"><div class="demo-inner">
-              <div class="dm-win dm-adm">
+              <div class="dm-win dm-drv" data-k="drv">
+                <div class="dm-url"><i></i><i></i><i></i><span>drive.google.com</span></div>
+                <div class="dm-dtop"><b>ドライブ</b><span class="dm-path">マイドライブ › Google Meet › <em>レッスン（佐藤みかさん）</em></span></div>
+                <div class="dm-files">
+                  <div class="dm-fl dm-hd"><span>名前</span><span></span></div>
+                  <div class="dm-fl" data-k="rec"><span><i class="dm-fi v">▶</i>レッスン（佐藤みかさん）- 録画</span><span class="dm-more" data-k="more">⋮</span></div>
+                  <div class="dm-fl"><span><i class="dm-fi d">≡</i>レッスン（佐藤みかさん）- 文字起こし</span><span class="dm-more">⋮</span></div>
+                  <div class="dm-fl"><span><i class="dm-fi d">≡</i>レッスン（佐藤みかさん）- Gemini によるメモ</span><span class="dm-more">⋮</span></div>
+                </div>
+                <div class="dm-menu off" data-k="menu">
+                  <div data-k="dl">⤓　ダウンロード</div>
+                  <div class="dm-sep">共有</div>
+                  <div data-k="copy">🔗　リンクをコピー</div>
+                </div>
+              </div>
+              <div class="dm-win dm-adm off" data-k="adm">
                 <div class="dm-url"><i></i><i></i><i></i><span>hashtag-biz.jp/cs</span></div>
                 <div class="dm-top"><b><i></i>管理画面</b><span>HASHHACK ▾</span><span class="dm-me">講師 ▾</span></div>
                 <div class="dm-wrap">
-                  <div class="dm-side"><small>講師</small><div class="dm-it dm-on" data-k="nav">レッスンと報酬</div></div>
+                  <div class="dm-side"><small>講師</small><div class="dm-it dm-on">レッスンと報酬</div></div>
                   <div class="dm-main">
                     <div class="dm-crumb">CS ／ レッスンと報酬</div>
                     <div class="dm-mon">2026年<b>11</b>月</div>
@@ -1221,12 +1254,64 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
                 </div>
                 <div class="dm-shade off" data-k="dlg"><div class="dm-dlg">
                   <h5>録画を提出</h5>
-                  <div class="dm-field">ここで入れる内容<br>（受講生さん・日付・録画など）は<br>確認中です</div>
+                  <div class="dm-seg"><span class="dm-on" data-k="tf">ファイルをアップロード</span><span data-k="tu">GoogleドライブのURL</span></div>
+                  <div data-k="pf"><div class="dm-drop" data-k="pick">ここにファイルをドラッグ<br>または <u>ファイルを選択</u></div><div class="dm-fname off" data-k="fname">▶ レッスン（佐藤みかさん）.mp4</div></div>
+                  <div class="off" data-k="pu"><div class="dm-in" data-k="url"></div></div>
                   <span class="dm-btn dm-dsub" data-k="dsub">提出</span>
                 </div></div>
               </div>
             </div></div>
-            <div class="demo-cap"><span class="no">1/4</span><p></p></div>
+            <div class="demo-cap"><span class="no">1/5</span><p></p></div>
+            <div class="demo-ctl"><button type="button" class="play">▶ 再生</button><button type="button" class="prev" aria-label="前の手順">‹ 前へ</button><button type="button" class="next" aria-label="次の手順">次へ ›</button><span class="demo-dots"></span></div>
+          </div>
+          <p class="fig-n">画面はイメージです。名前は架空のものです。担当の生徒の一覧にある「提出」からも出せます。</p>
+        </figure>
+        <figure class="fig" style="margin:0">
+          <figcaption class="fig-t">動きで見る：録画を提出する ② GoogleドライブのURLを貼る</figcaption>
+          <div class="demo" data-steps='[{"t": "Googleドライブの「Google Meet」フォルダで、録画の「⋮」を押します", "a": [["click", "more"], ["show", "menu"]]}, {"t": "「共有」の「リンクをコピー」を押します", "a": [["click", "copy"], ["hide", "menu"], ["toast", "リンクをコピーしました"]]}, {"t": "HASHHACK 管理画面（hashtag-biz.jp/cs）の「レッスンと報酬」で、「録画を提出」を押します", "a": [["hide", "drv"], ["show", "adm"], ["click", "sub"], ["show", "dlg"]]}, {"t": "「GoogleドライブのURL」を選んで、コピーしたリンクを貼ります", "a": [["click", "tu"], ["unon", "tf"], ["on", "tu"], ["hide", "pf"], ["show", "pu"], ["click", "url"], ["type", "url", "https://drive.google.com/file/d/1AbC…/view"]]}, {"t": "「提出」を押します。一覧に「日付_受講生さんの名前」が付き、「提出ずみ」になれば完了です", "a": [["click", "dsub"], ["hide", "dlg"], ["show", "new"], ["flash", "new"]]}]'>
+            <div class="demo-stage" aria-hidden="true"><div class="demo-inner">
+              <div class="dm-win dm-drv" data-k="drv">
+                <div class="dm-url"><i></i><i></i><i></i><span>drive.google.com</span></div>
+                <div class="dm-dtop"><b>ドライブ</b><span class="dm-path">マイドライブ › Google Meet › <em>レッスン（佐藤みかさん）</em></span></div>
+                <div class="dm-files">
+                  <div class="dm-fl dm-hd"><span>名前</span><span></span></div>
+                  <div class="dm-fl" data-k="rec"><span><i class="dm-fi v">▶</i>レッスン（佐藤みかさん）- 録画</span><span class="dm-more" data-k="more">⋮</span></div>
+                  <div class="dm-fl"><span><i class="dm-fi d">≡</i>レッスン（佐藤みかさん）- 文字起こし</span><span class="dm-more">⋮</span></div>
+                  <div class="dm-fl"><span><i class="dm-fi d">≡</i>レッスン（佐藤みかさん）- Gemini によるメモ</span><span class="dm-more">⋮</span></div>
+                </div>
+                <div class="dm-menu off" data-k="menu">
+                  <div data-k="dl">⤓　ダウンロード</div>
+                  <div class="dm-sep">共有</div>
+                  <div data-k="copy">🔗　リンクをコピー</div>
+                </div>
+              </div>
+              <div class="dm-win dm-adm off" data-k="adm">
+                <div class="dm-url"><i></i><i></i><i></i><span>hashtag-biz.jp/cs</span></div>
+                <div class="dm-top"><b><i></i>管理画面</b><span>HASHHACK ▾</span><span class="dm-me">講師 ▾</span></div>
+                <div class="dm-wrap">
+                  <div class="dm-side"><small>講師</small><div class="dm-it dm-on">レッスンと報酬</div></div>
+                  <div class="dm-main">
+                    <div class="dm-crumb">CS ／ レッスンと報酬</div>
+                    <div class="dm-mon">2026年<b>11</b>月</div>
+                    <div class="dm-pane">
+                      <div class="dm-ph"><b>レッスンとキャンセル</b><span class="dm-btn dm-ghost">キャンセルを記録</span><span class="dm-btn dm-sub" data-k="sub">録画を提出</span></div>
+                      <div class="dm-ln off" data-k="new"><span>11/27（金）</span><span>佐藤 みか　今月2回目<small>20261127_佐藤みか ↗</small></span><span class="dm-ok">提出ずみ</span><span class="dm-x">消す</span></div>
+                      <div class="dm-ln"><span>11/26（木）</span><span>田中 ゆい　今月3回目<small>20261126_田中ゆい ↗</small></span><span class="dm-ok">提出ずみ</span><span class="dm-x">消す</span></div>
+                      <div class="dm-ln"><span>11/25（水）</span><span>鈴木 あや　今月1回目<small>20261125_鈴木あや ↗</small></span><span class="dm-ok">提出ずみ</span><span class="dm-x">消す</span></div>
+                      <div class="dm-ln"><span>11/24（火）</span><span>高橋 えみ　今月2回目<small>20261124_高橋えみ ↗</small></span><span class="dm-ok">提出ずみ</span><span class="dm-x">消す</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="dm-shade off" data-k="dlg"><div class="dm-dlg">
+                  <h5>録画を提出</h5>
+                  <div class="dm-seg"><span class="dm-on" data-k="tf">ファイルをアップロード</span><span data-k="tu">GoogleドライブのURL</span></div>
+                  <div data-k="pf"><div class="dm-drop" data-k="pick">ここにファイルをドラッグ<br>または <u>ファイルを選択</u></div><div class="dm-fname off" data-k="fname">▶ レッスン（佐藤みかさん）.mp4</div></div>
+                  <div class="off" data-k="pu"><div class="dm-in" data-k="url"></div></div>
+                  <span class="dm-btn dm-dsub" data-k="dsub">提出</span>
+                </div></div>
+              </div>
+            </div></div>
+            <div class="demo-cap"><span class="no">1/5</span><p></p></div>
             <div class="demo-ctl"><button type="button" class="play">▶ 再生</button><button type="button" class="prev" aria-label="前の手順">‹ 前へ</button><button type="button" class="next" aria-label="次の手順">次へ ›</button><span class="demo-dots"></span></div>
           </div>
           <p class="fig-n">画面はイメージです。名前は架空のものです。担当の生徒の一覧にある「提出」からも出せます。</p>
@@ -1249,7 +1334,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
           <div class="art"><span class="an">第2条</span><div class="ab"><p>予定を作るときに、「会議の記録」で<b>録画・文字起こし・Geminiのメモの3つをオン</b>にする。<span class="tag must">必須</span><span class="tag tbd">要確認：会社のアカウントで文字起こしとメモが使えるか</span></p></div></div>
           <div class="art"><span class="an">第3条</span><div class="ab"><p>レッスンにはパソコンから、開始時間より前に入る。<span class="tag must">必須</span></p></div></div>
           <div class="art"><span class="an">第4条</span><div class="ab"><p>始まったら、画面で録画が始まっているかを確かめる。始まっていなければ、その場で手で録画を始める。<span class="tag must">必須</span></p></div></div>
-          <div class="art"><span class="an">第5条</span><div class="ab"><p>終わったら、録画を<b>会社の格納ツール</b>にすぐ格納する。格納ツールは<b>HASHHACK 管理画面</b>（<a href="https://hashtag-biz.jp/cs" target="_blank" rel="noopener">hashtag-biz.jp/cs</a>）で、「レッスンと報酬」の「録画を提出」から出す（第8章 第5条・第17章 第2条）。<span class="tag must">必須</span><span class="tag tbd">要確認：提出画面で入れる内容・提出の期限・ログインのしかた</span></p></div></div>
+          <div class="art"><span class="an">第5条</span><div class="ab"><p>終わったら、録画を<b>会社の格納ツール</b>にすぐ格納する。格納ツールは<b>HASHHACK 管理画面</b>（<a href="https://hashtag-biz.jp/cs" target="_blank" rel="noopener">hashtag-biz.jp/cs</a>）で、「レッスンと報酬」の「録画を提出」から、<b>録画のファイルをアップロード</b>するか、<b>GoogleドライブのURLを貼って</b>出す。どちらでもよい（第8章 第5条・第17章 第2条）。<span class="tag must">必須</span><span class="tag tbd">要確認：提出の期限・ログインのしかた・URLで出すときのドライブの共有設定</span></p></div></div>
           <div class="art"><span class="an">第6条</span><div class="ab"><p>録画ができていなかったときは、すぐ講師責任者に報告し、文字起こしとGeminiのメモを一緒に出す。報酬の対象にするかは、講師責任者が記録を見て判断する。<span class="tag must">必須</span><span class="tag tbd">検討中</span></p></div></div>
           <div class="art"><span class="an">第7条</span><div class="ab"><p>文字起こしとメモを受講生さんに共有する決まりは、今はない。共有したいときは、講師責任者に相談する。<span class="tag rec">推奨</span></p></div></div>
           <div class="art"><span class="an">第8条</span><div class="ab"><p>レッスンを録画していることは、初回ミーティングで受講生さんに伝える（理由：今後の受講生さんへの対応の品質を上げるため）。<span class="tag must">必須</span></p></div></div>
@@ -2001,6 +2086,7 @@ footer { margin-top: 96px; padding-top: 24px; border-top: 1px solid var(--line);
         } else if (a[0] === 'show') { e.classList.remove('off'); if (!fast) { e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } }
         else if (a[0] === 'hide') { e.classList.add('off'); }
         else if (a[0] === 'on') { e.classList.add('dm-on'); }
+        else if (a[0] === 'unon') { e.classList.remove('dm-on'); }
         else if (a[0] === 'flash') { if (!fast) e.classList.add('flash'); }
         else if (a[0] === 'toast') { toast(a[1], fast); }
         else if (a[0] === 'type') {
